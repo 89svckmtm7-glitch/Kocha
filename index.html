@@ -1,0 +1,231 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diyet Günlüğüm</title>
+<meta name="claude:search" content="Türkçe diyet takip uygulaması: makro girişi, takvim, fast food ve spor soruları, kişinin kendi eklediği aç/kapa maddeleri. Makro tracker, alışkanlık takibi.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef6ef;--card:#fff;--ink:#14332a;--mute:#5d776d;--line:#cfe0d4;--go:#127a56;--sun:#ffc43d;--tom:#e8502f;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f221c;--card:#173128;--ink:#e8f5ec;--mute:#9bb8ab;--line:#2c4b40;--go:#4cd19c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f221c;--card:#173128;--ink:#e8f5ec;--mute:#9bb8ab;--line:#2c4b40;--go:#4cd19c;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:16px}
+h1{font-size:30px;line-height:1.1;margin:8px 0}h2{font-size:18px;margin:0 0 10px}
+.hero{background:var(--sun);color:#14332a;border-radius:28px 28px 28px 6px;padding:18px}
+section{background:var(--card);border-radius:18px;padding:16px;margin-top:14px}
+button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;background:none;padding:9px 12px;min-width:0}
+button{cursor:pointer}button:disabled{opacity:.5}.on{background:var(--go);color:var(--bg);border-color:var(--go)}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}.row>span,.row>input{flex:1}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--go)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal button{padding:4px 0;height:52px;font-size:14px;line-height:1.2;border-radius:10px}.cal small{display:block;font-size:11px;height:14px;white-space:nowrap}
+.cal .sel{border:2px solid var(--tom)}[data-t]{padding:3px 8px;font-size:12px;border-radius:9px}
+select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px;flex:1;min-width:0}
+small{color:var(--mute)}.on small{color:inherit}
+.hero.bad{background:#c62828;color:#fff;border:3px solid #ffc43d}
+:root[data-theme=xmas]{--bg:#0b2e22;--card:#14503a;--ink:#fbe9c6;--mute:#c4d9bf;--line:#35795c;--go:#ffc43d;--sun:#a81f2b;color-scheme:dark}
+:root[data-theme=pink]{--bg:#f9d5e3;--card:#fde8f0;--ink:#4a1630;--mute:#86506a;--line:#efb5cc;--go:#c2366b;--sun:#ff9fc0;color-scheme:light}
+:root[data-theme=ocean]{--bg:#08263d;--card:#10395a;--ink:#e3f4ff;--mute:#a4c6dc;--line:#2b5c80;--go:#4fd6e0;--sun:#7fe3d4;color-scheme:dark}
+:root[data-theme=sunset]{--bg:#2b1640;--card:#412259;--ink:#ffeede;--mute:#d4b4cf;--line:#6b417f;--go:#ff9a62;--sun:#ffb25c;color-scheme:dark}
+#santa{position:fixed;bottom:110px;width:96px;border:0;padding:0;z-index:5;transform:rotate(var(--r));animation:peek .9s ease-out}#santa.l{left:-22px;--r:28deg}#santa.r{right:-22px;--r:-28deg}#santa svg{display:block;width:100%}@keyframes peek{from{opacity:0;transform:translateY(60px) rotate(var(--r))}}
+.scene{display:none;width:100%;border-radius:22px;margin-top:14px}[data-theme=xmas] #sx,[data-theme=sunset] #ss{display:block}
+:root[data-theme=fire]{--bg:#1d0f0a;--card:#33190f;--ink:#ffe8d2;--mute:#d0a890;--line:#6a3a26;--go:#ff9d3c;--sun:#ffb347;color-scheme:dark}
+:root[data-theme=lav]{--bg:#d9cdf5;--card:#ece5fc;--ink:#2d1b55;--mute:#635289;--line:#c2b1ea;--go:#6b46c1;--sun:#b9a2f5;color-scheme:light}
+:root[data-theme=forest]{--bg:#17291a;--card:#223b26;--ink:#e9f3dc;--mute:#aec59d;--line:#416246;--go:#a6d65c;--sun:#c5e17a;color-scheme:dark}
+:root[data-theme=space]{--bg:#090a1f;--card:#171a3a;--ink:#e8e9ff;--mute:#a5a8d6;--line:#343968;--go:#8f9bff;--sun:#ffd86b;color-scheme:dark}
+.cf{position:fixed;top:-40px;font-size:24px;pointer-events:none;z-index:9;animation:fall 2.4s ease-in forwards}
+main{padding-bottom:100px!important}section{box-shadow:0 10px 28px #0002;border:1px solid var(--line)}
+.hero{background-image:linear-gradient(135deg,#ffffff55,transparent 55%,#00000018);box-shadow:0 14px 32px #0003}
+button{transition:transform .12s}button:active{transform:scale(.94)}.off{display:none!important}
+#lvl{display:flex;gap:14px;align-items:center}#ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;flex:none}#ring span{width:58px;height:58px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800}
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:440px;margin:auto;display:flex;gap:4px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 30px #0005;z-index:4}nav button{flex:1;border:0;font-size:12px;padding:6px 0}
+#hearth{margin-top:10px;border-radius:14px;padding:16px 18px 0;border-top:14px solid #5b3420;background:repeating-linear-gradient(0deg,transparent 0 22px,#3d2119 22px 25px),repeating-linear-gradient(90deg,#8d4430 0 46px,#3d2119 46px 49px,#7c3a2a 49px 95px,#3d2119 95px 98px)}#hearth canvas{display:block;width:100%;background:#0d0705;border-radius:110px 110px 0 0;box-shadow:0 0 40px #ff7a1a88}
+#gift{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;background:#a81f2b;color:#fbe9c6;border:3px solid #ffc43d;border-radius:22px;padding:20px;text-align:center;font-size:20px;z-index:6}#gift button{margin-top:12px;border-color:#ffc43d}
+@media(prefers-reduced-motion:reduce){#santa{animation:none}}
+[data-theme=xmas] .hero{color:#fbe9c6;border:2px solid #ffc43d}[data-theme=xmas] body>main>.row{color:#fff}[data-theme=xmas] #status{color:#fff}
+#snow{display:none;position:fixed;inset:0;pointer-events:none;overflow:hidden}[data-theme=xmas] #snow{display:block}
+#snow i{position:absolute;top:-30px;color:#cfe6f0;opacity:.55;font-style:normal;animation:fall 9s linear infinite}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){#snow i{display:none}}
+</style></head><body><main>
+<div id="snow"></div>
+<div id="lvlist" hidden role="dialog" aria-label="Seviye sistemi" style="position:fixed;inset:0;z-index:8;overflow:auto;background:var(--bg);padding:calc(16px + env(safe-area-inset-top,0px)) 16px 40px"><div style="max-width:460px;margin:auto"><button id="back">‹ Geri</button><h1>🏆 Seviye yolculuğun</h1><p id="now"></p>
+<section><h2>XP nasıl kazanılır?</h2><p>🍽️ Girdiğin her öğün: 10 XP<br>✅ Listende “Yaptım” dediğin her madde: 5 XP<br>💪 Spora gittiğin gün: 30 XP<br>🥗 Fast food’suz gün: 20 XP</p><small>Her 200 XP bir seviye demek, 15. seviyeye kadar her seviyede yeni bir ünvan var. Kaydı silersen o XP de gider.</small></section>
+<section><h2>Ünvanlar</h2><div id="ladder"></div></section></div></div>
+<button id="santa" class="r" hidden aria-label="Noel Baba'nın sürprizini aç"><svg viewBox="0 0 100 110"><path d="M18 45Q35-5 78 14L90 34 72 30 82 46Z" fill="#c62828"/><circle cx="90" cy="36" r="9" fill="#fff"/><circle cx="50" cy="58" r="25" fill="#f3c2a0"/><rect x="18" y="36" width="64" height="13" rx="6" fill="#fff"/><path d="M22 62Q14 100 50 108Q86 100 78 62Q64 78 50 70Q36 78 22 62Z" fill="#fff"/><circle cx="40" cy="56" r="3.5" fill="#222"/><circle cx="60" cy="56" r="3.5" fill="#222"/><circle cx="50" cy="65" r="6" fill="#e58b7b"/></svg></button><div id="gift" role="status" hidden><div id="gifttext"></div><button id="giftclose">Teşekkürler 🎄</button></div>
+<div class="hero" id="hero"><div id="hello" style="display:flex;align-items:center;gap:10px;font-weight:800"><span id="mini" style="width:52px"></span><span id="who"></span></div><div id="date"></div><h1 id="msg">Yükleniyor…</h1><div id="plan"></div><div id="streak"></div></div>
+<section id="lvl"><div id="ring"><span id="pct"></span></div><div style="flex:1"><h2 id="level" style="margin:0"></h2><div class="bar"><i id="xpbar"></i></div><small id="xp"></small></div></section>
+
+<section id="fs" hidden><div id="hearth" style="margin:0"><canvas id="cv" width="320" height="200" role="img" aria-label="Yanan şömine"></canvas></div><button id="fire" style="width:100%;margin-top:10px">🔊 Çıtırtı sesini aç</button></section>
+<section><h2>Bugün nasıl gitti?</h2>
+<div class="row"><span>Fast food yedin mi?</span><button data-q="ff" data-v="1">Evet</button><button data-q="ff" data-v="0">Hayır</button></div>
+<div class="row"><span>Spora gittin mi?</span><button data-q="gym" data-v="1">Evet</button><button data-q="gym" data-v="0">Hayır</button></div>
+<div class="row"><input id="sport" maxlength="30" placeholder="Bu günün sporu, örn. Bacak"></div></section>
+<section><div class="row" style="margin:0"><h2 style="flex:1;margin:0">Makrolar</h2><button id="goal">🎯 Hedef</button></div><small id="todo" style="display:block;margin:6px 0"></small>
+<div id="goals" hidden><div class="row"><input id="gt" maxlength="100" placeholder="Hedefini yaz"></div><div class="row"><input id="gp" type="text" inputmode="decimal" placeholder="Protein g"><input id="gc" type="text" inputmode="decimal" placeholder="Karb g"><input id="gf" type="text" inputmode="decimal" placeholder="Yağ g"></div><div class="row"><input id="gk" type="text" inputmode="decimal" placeholder="Kalori"><button id="gsave">Kaydet</button></div></div><div id="macros"></div>
+<div class="row"><select id="food" aria-label="Ne yedin?"><option value="">Ne yedin?</option></select><input id="gram" type="text" inputmode="decimal" placeholder="Kaç gram?"></div><small>Seç ve gramı yaz, makrolar kendiliğinden dolsun. Değerler yaklaşıktır.</small>
+<details style="margin-top:8px"><summary>➕ Kendi yiyeceğimi ekle</summary><div class="row"><input id="fn" maxlength="40" placeholder="Yiyeceğin adı"></div><small>100 gramdaki değerleri yaz:</small><div class="row"><input id="fp" type="text" inputmode="decimal" placeholder="Protein"><input id="fc" type="text" inputmode="decimal" placeholder="Karb"><input id="ff" type="text" inputmode="decimal" placeholder="Yağ"></div><div class="row"><button id="fsave" style="flex:1">Listeye kaydet</button><button id="fdel">Seçiliyi sil</button></div><small id="fmsg" role="status"></small></details>
+<div class="row"><input id="p" type="text" inputmode="decimal" placeholder="Protein g"><input id="c" type="text" inputmode="decimal" placeholder="Karb g"><input id="f" type="text" inputmode="decimal" placeholder="Yağ g"></div>
+<div class="row"><input id="k" type="text" inputmode="decimal" placeholder="Paketteki kalori (varsa)"></div><small id="live" style="display:block;margin-top:6px"></small><div class="row"><button id="add" class="on" style="flex:1">Öğün ekle</button><button id="undo">Son öğünü sil</button></div>
+</section>
+<section id="game" hidden><h2>🃏 Gizli oyun: Eşini bul</h2><p id="score"></p><div id="grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div><div class="row"><button id="start" style="flex:1">Yeni oyun</button><button id="quit">Kapat</button></div></section>
+<section style="text-align:center"><svg id="tree" viewBox="0 0 200 240" style="width:100%;max-width:300px;cursor:pointer" role="img" aria-label="Işıklı çam ağacı"></svg></section>
+
+
+<section><h2>🏅 Son 7 günüm</h2><div id="week"></div></section>
+<section><h2>Günlük listem</h2><small>Bir kez ekle, her gün karşına çıksın.</small><div id="habits"></div>
+<div class="row"><input id="new" placeholder="Örn. Magnezyum" maxlength="30"><button id="addh">Ekle</button></div></section>
+<section><div class="row" style="margin:0 0 10px"><button id="prev" aria-label="Önceki ay">‹</button><span id="month" style="text-align:center"></span><button id="next" aria-label="Sonraki ay">›</button></div>
+<div class="cal" id="cal"></div><p><small>🍔 fast food, 💪 spor, ✓ listeden işaretlenen. Bir güne dokunup düzenleyebilirsin.</small></p></section>
+<svg class="scene" id="sx" viewBox="0 0 400 180" role="img" aria-label="Karlı yılbaşı gecesi"><rect width="400" height="180" fill="#10233f"/><circle cx="330" cy="38" r="20" fill="#fbe9c6"/><path d="M0 135Q100 100 200 135T400 125V180H0Z" fill="#dbe8ee"/><path d="M60 40l30 45H75l28 45H17l28-45H30Z" fill="#1f7a4d"/><circle cx="60" cy="40" r="6" fill="#ffc43d"/><g fill="#e84a4a"><circle cx="50" cy="80" r="4"/><circle cx="75" cy="115" r="4"/><circle cx="42" cy="118" r="4"/></g><path d="M230 100l45-35 45 35Z" fill="#a81f2b"/><path d="M240 100h70v45h-70Z" fill="#7a3b2a"/><path d="M252 112h18v16h-18ZM285 115h15v30h-15Z" fill="#ffc43d"/></svg>
+<svg class="scene" id="ss" viewBox="0 0 400 180" role="img" aria-label="Deniz üstünde gün batımı"><rect width="400" height="180" fill="#8a3b78"/><rect y="55" width="400" height="35" fill="#d9577a"/><rect y="90" width="400" height="30" fill="#ff9a62"/><path d="M150 120a50 50 0 01100 0Z" fill="#ffd36b"/><rect y="120" width="400" height="60" fill="#3a1d5c"/><path d="M160 132h80M175 147h50M188 162h24" stroke="#ffb25c" stroke-width="5" stroke-linecap="round"/></svg>
+<section><h2>👤 Hesabım</h2><div id="avatar" style="width:140px;margin:auto"></div><div class="row"><input id="name" maxlength="20" placeholder="Adın"><button id="savename">Kaydet</button></div><div class="row" style="flex-wrap:wrap" id="opts"></div></section>
+<section id="hungry" style="background:#161a1f;color:#f2f2f2;text-align:center"><button id="crave" style="width:100%;height:64px;font-size:22px;background:#e8682f;color:#161a1f;font-weight:800">🔥 Acıktım</button><p id="hmsg" role="status" style="font-size:22px;font-weight:800"></p><small style="color:#aaa">Laf abur cubura. Gerçekten açsan düzgün bir öğün ye.</small></section>
+<div class="row" style="margin:14px 0 0;flex-wrap:wrap"><span style="flex-basis:100%">Tema</span><button data-t="pink">🌸 Pembe</button><button data-t="ocean">🌊 Okyanus</button><button data-t="sunset">🌇 Gün batımı</button><button data-t="fire">🔥 Şömine</button><button data-t="lav">💜 Lavanta</button><button data-t="forest">🌿 Orman</button><button data-t="space">🚀 Uzay</button><button data-t="dark">Koyu</button><button data-t="xmas">🎄 Yılbaşı</button></div>
+<p><small id="status"></small></p></main>
+<script>
+const $=id=>document.getElementById(id),key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let data={settings:{habits:["Magnezyum","Su (2 litre)"],goals:{}}},sel=key(new Date()),view=new Date(),col=null,ready=false,queue=Promise.resolve();
+view.setDate(1);
+const day=k=>data[k]||{meals:[],done:[]},today=()=>structuredClone(day(sel));
+function save(id,val){data[id]=val;render();
+ queue=queue.then(async()=>{if(col)await col.doc(id).set(val);else localStorage.setItem("diyet",JSON.stringify(data));$("status").textContent="Kaydedildi"}).catch(()=>$("status").textContent="Kaydedilemedi, bağlantını kontrol et.")}
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function render(){const d=day(sel),s=data.settings,now=key(new Date());
+ $("date").textContent=(sel===now?"Bugün, ":"")+new Date(sel+"T12:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"});
+ const list=MSG[d.ff===1?"bad":d.gym===1?"gym":d.gym===0&&!/dinlen/i.test((s.plan||{})[new Date(sel+"T12:00").getDay()]||"")?"no":"any"];$("msg").textContent=list[(turn+Number(sel.slice(-2)))%list.length];
+ $("hero").classList.toggle("bad",d.ff===1);
+ const wd=new Date(sel+"T12:00").getDay(),sp=(s.plan||{})[wd]||"";$("plan").textContent=sp?"🏋️ Bugünün programı: "+sp:"";if(sel!==now&&sp)$("plan").textContent="🏋️ O günün programı: "+sp;
+ if(document.activeElement!==$("sport"))$("sport").value=sp;
+ $("fs").hidden=s.theme!=="fire";if($("fs").hidden){if(ac)stop()}else if(!lit){lit=true;burn()}
+ const th=s.theme&&s.theme!=="light"?s.theme:"pink";document.documentElement.dataset.theme=th;document.querySelectorAll("[data-t]").forEach(b=>b.className=th===b.dataset.t?"on":"");
+ let n=0,t=new Date();const logged=k=>data[k]&&(data[k].meals.length||data[k].done.length||data[k].ff!=null||data[k].gym!=null);
+ if(!logged(key(t)))t.setDate(t.getDate()-1);while(logged(key(t))){n++;t.setDate(t.getDate()-1)}
+ $("streak").textContent=n?"🔥 "+n+" gündür takiptesin":"İlk kaydınla serin başlasın.";
+ document.querySelectorAll("[data-q]").forEach(b=>b.className=d[b.dataset.q]===+b.dataset.v?"on":"");
+ const sum=[0,0,0];d.meals.forEach(m=>m.forEach((x,i)=>sum[i]+=x));
+ const kc=d.meals.reduce((t,m)=>t+(m[3]||m[0]*4+m[1]*4+m[2]*9),0);
+ $("macros").replaceChildren(...["Protein","Karbonhidrat","Yağ"].map((name,i)=>{const g=s.goals[i],w=el("div",""),b=el("div","","bar"),f=el("i","");
+  w.append(el("div",name+": "+Math.round(sum[i])+(g?" / "+g:"")+" g"));f.style.width=(g?Math.min(100,sum[i]/g*100):0)+"%";b.append(f);w.append(b);return w}),
+  el("small","Toplam yaklaşık "+Math.round(kc)+(s.goals[3]?" / "+s.goals[3]:"")+" kcal, "+d.meals.length+" öğün"));
+ const left=["g protein","g karb","g yağ","kcal"].map((u,i)=>{const g=s.goals[i],have=i<3?sum[i]:kc;return !g?"":have<g?Math.round(g-have)+" "+u+" kaldı":u.replace("g ","")+" tamam ✓"}).filter(x=>x);
+ $("todo").textContent=(s.goalText?"🎯 "+s.goalText+". ":"")+(left.length?"Bugün: "+left.join(", "):"Hedefini eklemek için “Hedef”e dokun.");
+ ["gp","gc","gf","gk"].forEach((id,i)=>{if(!$(id).value)$(id).value=s.goals[i]||""});
+ $("habits").replaceChildren(...s.habits.map(h=>{const r=el("div","","row"),on=d.done.includes(h),b=el("button",on?"Yaptım ✓":"Yapmadım",on?"on":""),x=el("button","✕");
+  b.onclick=()=>{const v=today();v.done=on?v.done.filter(a=>a!==h):[...v.done,h];if(!on)party();save(sel,v)};
+  x.setAttribute("aria-label",h+" sil");x.onclick=()=>{if(x.textContent==="✕"){x.textContent="Sil?";return}save("settings",{...s,habits:s.habits.filter(a=>a!==h)})};
+  r.append(el("span",h),b,x);return r}));
+ let gy=0,nf=0,hb=0;for(let i=0;i<7;i++){const t=new Date();t.setDate(t.getDate()-i);const v=day(key(t));if(v.gym===1)gy++;if(v.ff===0)nf++;hb+=v.done.length}
+ $("week").textContent="💪 "+gy+" spor günü, 🥗 "+nf+" fast food’suz gün, ✅ "+hb+" tamamlanan madde. "+(gy>=3?"Rozet senin: Haftanın yıldızı 🏆":"3 spor gününe ulaş, haftanın yıldızı rozetini al ⭐");
+ let xp=0;Object.keys(data).filter(k=>k!=="settings").forEach(k=>{const v=data[k];xp+=v.meals.length*10+v.done.length*5+(v.gym===1?30:0)+(v.ff===0?20:0)});
+ const lv=Math.floor(xp/200)+1;const T=["🐣 Çaylak|Yolun başı, ilk adım atıldı.","👟 Acemi Koşucu|Ritmini arıyorsun.","🌱 Filiz|Alışkanlık kök salıyor.","🧭 Yolcu|Yönünü biliyorsun.","📅 İstikrarlı|Günler birikiyor.","🔥 Azimli|Ateşin yandı.","🥗 Tabak Ustası|Ne yediğini biliyorsun.","💪 Demir İrade|Direksiyon sende.","🐺 Yalnız Kurt|Kimse izlemese de devam.","🦁 Aslan|Kendine güvenin yerinde.","⚔️ Savaşçı|Zor günler seni durdurmuyor.","🛡️ Komutan|Düzenini sen yönetiyorsun.","🏔️ Zirve Avcısı|Tepe görünüyor.","👑 Kral|Bu yol artık senin.","🐉 Efsane|Anlatılacak bir hikâyen var."],ti=Math.min(T.length,lv)-1;
+ $("level").textContent="Seviye "+lv+": "+T[ti].split("|")[0];$("now").textContent="Şu an seviye "+lv+", toplam "+xp+" XP. Sonraki seviyeye "+(200-xp%200)+" XP kaldı.";$("xpbar").style.width=(xp%200)/2+"%";$("xp").textContent=(200-xp%200)+" XP sonra yeni seviye. Seviyeleri görmek için dokun.";
+ const parts2=[d.ff!=null,d.gym!=null,d.meals.length>0,...s.habits.map(h=>d.done.includes(h))],pc=Math.round(parts2.filter(x=>x).length/parts2.length*100);$("pct").textContent=pc+"%";$("ring").style.background="conic-gradient(var(--go) "+pc+"%,var(--line) 0)";
+ profile();myFoods();
+ $("ladder").replaceChildren(...T.map((t,i)=>{const[name,info]=t.split("|"),r=el("div","");r.style.cssText="padding:10px 0;border-bottom:1px solid var(--line);opacity:"+(i<=ti?1:.55);r.append(el("b",(i===ti?"▶ ":i<ti?"✓ ":"🔒 ")+name),el("div",info),el("small","Seviye "+(i+1)+", "+i*200+" XP"));return r}));
+ $("month").textContent=view.toLocaleDateString("tr-TR",{month:"long",year:"numeric"});
+ const cells=["Pt","Sa","Ça","Pe","Cu","Ct","Pz"].map(x=>el("small",x));
+ for(let i=(view.getDay()+6)%7;i--;)cells.push(el("span",""));
+ const last=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+ for(let i=1;i<=last;i++){const k=key(new Date(view.getFullYear(),view.getMonth(),i)),v=day(k),b=el("button",i,k===sel?"sel":"");
+  b.append(el("small",(v.ff===1?"🍔":"")+(v.gym===1?"💪":"")),el("small",v.done.length?"✓"+v.done.length:""));b.disabled=!ready;b.onclick=()=>{sel=k;render();show(0);scrollTo({top:0})};cells.push(b)}
+ $("cal").replaceChildren(...cells)}
+document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const v=today();v[b.dataset.q]=+b.dataset.v;save(sel,v)});
+$("add").onclick=()=>{const m=["p","c","f","k"].map(num);if(!m.some(x=>x))return;const v=today();v.meals.push(m);["p","c","f","k"].forEach(i=>$(i).value="");save(sel,v)};
+const num=id=>Math.max(0,+$(id).value.replace(",",".")||0);
+const kcal=ids=>Math.round(ids.reduce((t,id,i)=>t+num(id)*(i<2?4:9),0));
+["p","c","f"].forEach(id=>$(id).addEventListener("input",()=>{const k=kcal(["p","c","f"]);$("live").textContent=k?"Bu öğün yaklaşık "+k+" kcal":""}));
+$("add").addEventListener("click",()=>$("live").textContent="");
+["gp","gc","gf"].forEach(id=>$(id).addEventListener("input",()=>$("gk").value=kcal(["gp","gc","gf"])||""));
+$("undo").onclick=()=>{const v=today();if(v.meals.pop())save(sel,v)};
+let ac=null,parts=[],lit=false;const g=$("cv").getContext("2d");
+function burn(){if($("fs").hidden){parts=[];lit=false;return}g.globalCompositeOperation="source-over";g.clearRect(0,0,320,200);
+g.lineCap="round";g.lineWidth=22;[[80,188,240,170],[80,170,240,188],[105,192,215,192]].forEach(l=>{g.strokeStyle="#3f2312";g.beginPath();g.moveTo(l[0],l[1]);g.lineTo(l[2],l[3]);g.stroke()});
+g.globalCompositeOperation="lighter";for(let i=0;i<7;i++){const x=160+(Math.random()-.5)*130;parts.push({x,y:180,vx:(160-x)/90+(Math.random()-.5)*.7,vy:-1-Math.random()*1.8,l:1,s:10+Math.random()*16,e:Math.random()<.04})}
+parts=parts.filter(p=>p.l>0);parts.forEach(p=>{p.x+=p.vx+(Math.random()-.5);p.y+=p.vy;p.l-=p.e?.008:.02;const r=p.e?2:p.s*p.l+1,c=g.createRadialGradient(p.x,p.y,0,p.x,p.y,r);c.addColorStop(0,"rgba(255,"+Math.round(60+180*p.l)+",40,"+(p.e?1:p.l*.35)+")");c.addColorStop(1,"rgba(255,40,0,0)");g.fillStyle=c;g.beginPath();g.arc(p.x,p.y,r,0,7);g.fill()});requestAnimationFrame(burn)}
+function stop(){if(ac)ac.close();ac=null;$("fire").textContent="🔊 Çıtırtı sesini aç"}
+$("fire").onclick=()=>ac?stop():play();
+function play(){if(ac)return;
+const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{navigator.audioSession.type="playback"}catch(e){}ac=new A();$("fire").textContent="🔇 Sesi kapat";ac.resume();const rate=ac.sampleRate,n=rate*8,buf=ac.createBuffer(1,n,rate),a=buf.getChannelData(0);let low=0,pop=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;low=(low+.04*w)/1.04;if(Math.random()<9/rate)pop=.3+Math.random()*.7;pop*=.995;a[i]=Math.max(-1,Math.min(1,low*1.6+w*.025+pop*(Math.random()*2-1)))}const src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.connect(ac.destination);src.start()};
+$("goal").onclick=()=>{$("goals").hidden=!$("goals").hidden;if(!$("gt").value)$("gt").value=data.settings.goalText||""};
+$("gsave").onclick=()=>{save("settings",{...data.settings,goalText:$("gt").value.trim(),goals:["gp","gc","gf","gk"].map(num)});$("goals").hidden=true};
+$("addh").onclick=()=>{const h=$("new").value.trim(),s=data.settings;if(!h||s.habits.includes(h))return;$("new").value="";save("settings",{...s,habits:[...s.habits,h]})};
+$("prev").onclick=()=>{view.setMonth(view.getMonth()-1);render()};$("next").onclick=()=>{view.setMonth(view.getMonth()+1);render()};
+const MSG={bad:["Hey! Fast food mu? 😠 Hedefini unutma!","Kaşlarım çatıldı 😤 Bir sonraki öğünde toparla.","Olmadı bu! 🚨 Sen bundan daha kararlısın.","Burger seni çağırdı, sen de gittin ha? 😒"],
+gym:["Sporu yaptın, helal olsun! 💪","Bugün kendine yatırım yaptın 🔥","Ter döktün, gurur duy! 🏆","Gitmek istemesen de gittiysen iki kat bravo 👏","Güçleniyorsun, adım adım 🚀"],
+any:["Küçük adımlar büyük değişim getirir ✨","Mükemmel olma, devam et 🌱","Bugün de kendin için buradasın 💚","Disiplin, kendine verdiğin sözü tutmaktır.","Bir bardak su iç, güne devam 💧","Yavaş ilerlemek de ilerlemektir 🐢","Gelecekteki sen teşekkür edecek 🌟","Her gün yeni bir başlangıç ☀️","Kendine iyi davran, yolun uzun ve güzel 🌸","Yapabilirsin, başladın bile!"]};
+Object.assign(MSG,{bad:["Diyet listesi: “Beni hatırladın mı?” 😏","Kuryeyle pek samimi oldunuz bakıyorum 😒","“Pazartesi başlıyorum” diyecektin, değil mi? 🙄","Patatesler sayılmıyor sanıyorsan, sayılıyor 🍟"],
+no:["Spor ayakkabıların seni merak etmiş 👟","Koltukta rekor denemesi mi bu? 🛋️","Salon seni sordu, “tanımıyorum” dedim 😏","Bahanen güçlü, kasların o kadar değil 😜 Yarın göster kendini."],
+any:["Bugün attığın tohum, yarının bahçesi 🌱","Kendine verdiğin söz, en kıymetli söz 💛","Yavaş da olsa yönün doğruysa varırsın 🧭","Motivasyon başlatır, alışkanlık taşır ✨","Dünü değil, sıradaki adımı düşün 🌅","Sabrın da bir kas, o da güçleniyor 🌿","Kendinle yarış, ama kendine nazik ol 🌸"]});
+MSG.any.push("Başlamak cesaret, devam etmek karakter 💪","Küçük zaferleri de kutla 🎉","Bedenin düşmanın değil, takım arkadaşın 🤝","Bir gün kayıp değil, yol devam ediyor 🛤️","İstikrar, hızdan değerlidir 🐢","Kendine güvenmek için kendine sözünü tut 🌟","Bugün zor geldiyse, yine de geldin demektir 💛","Hedef uzak değil, her gün biraz daha yakın 🎯","Işığın çabandan geliyor ✨");
+MSG.gym.push("Bugün efsaneydin 🦾","Salon seni ayakta alkışlıyor 👏","Kasların mesaj attı: Teşekkürler 💌");
+MSG.any.push(...("Bugün kendin için bir şey yap.|Az ama her gün, hiç yoktan güçlüdür.|Ayna sabırlıdır, sen de ol.|Değişim sessiz başlar.|Mazeret kolay, sen zoru seç.|Yorulunca bırakma, dinlen.|Bir kötü gün bütün haftayı silmez.|Dün başladıysan bugün devam.|Güç, tekrar tekrar gelmektir.|Dünkü kendinle yarış.|Küçük seçimler büyük sonuç verir.|Sandığından daha dayanıklısın.|Başlamak için pazartesi bekleme.|Niyet güzel, adım daha güzel.|Her kayıt kendine bir söz.|Sonuç sabredene görünür.|Bahane susar, emek konuşur.|Yolun tadını da çıkar.|Disiplin özgürlüktür.|Bir adım daha.|Bugünkü emeğin yarınki enerjin.|Hedefin seni bekliyor.|Yağmur da yağsa yola devam.|Kazanan, vazgeçmeyendir.|Başın dik, adımın sağlam.|Sen bu işi ciddiye alıyorsun, belli.").split("|"));
+MSG.gym.push("Demir seni tanımaya başladı 🏋️","O ter boşa akmadı 💦","Bugün bahaneyi yendin 🥇","Gittin, yaptın, bitirdin. Net 👊","Canavar gibisin 🐺","Bu tempo sana yakıştı ⚡");
+MSG.no.push("Dambıllar toz tuttu kardeşim 🕸️","Kumanda kaldırmak spor sayılmıyor 📺","Spor çantan küsmüş 🎒","Yarın yarın derken takvim doldu 🗓️","Yataktan salona yol o kadar uzun değil 🛏️");
+MSG.bad.push("Menü ezberleyeceğine hedefini ezberle 😤","İrade izne mi çıktı? 🏖️","Kola da yanında geldi, değil mi? 🥤","Kasiyer adını öğrenmiş diyorlar 😒","Olan oldu. Sıradaki öğün normal, devam 👊");
+let turn=Math.floor(Math.random()*100);$("hero").onclick=()=>{if(ready){turn++;render()}};
+$("sport").onchange=()=>{const s=data.settings,wd=new Date(sel+"T12:00").getDay();save("settings",{...s,plan:{...s.plan,[wd]:$("sport").value.trim()}})};
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>save("settings",{...data.settings,theme:b.dataset.t}));
+for(let i=0;i<14;i++){const f=document.createElement("i");f.textContent="❄";f.style.cssText="left:"+(i*7+2)+"%;animation-delay:-"+(i*37%90)/10+"s";$("snow").append(f)}
+const GIFTS=["🎁 Ho ho ho! Vazgeçmediğin için sana kocaman bir alkış!","⭐ Yıldız rozeti kazandın: Bugün buradasın, bu yeter!","🎁 Görev: En sevdiğin şarkıyı aç ve 1 şarkı boyunca dans et 💃","🦌 Geyiklerim söyledi: Çok kararlıymışsın!","🎁 Hediyen: Kendine güzel bir şey söyle. Hak ediyorsun 💚","☕ Görev: Sıcak bir bitki çayı al, 5 dakika dinlen.","🏆 Yeni yılda en büyük hediye, kendine verdiğin emek.","🎁 Görev: Bir bardak su iç, sağlığına! 💧"];
+const xmas=()=>document.documentElement.dataset.theme==="xmas";
+function santa(){if(xmas()&&$("gift").hidden){$("santa").className=Math.random()<.5?"l":"r";$("santa").hidden=false;setTimeout(()=>$("santa").hidden=true,12000)}}
+setInterval(santa,35000);
+$("santa").onclick=()=>{$("santa").hidden=true;$("gifttext").textContent=GIFTS[Math.floor(Math.random()*GIFTS.length)];$("gift").hidden=false};
+$("giftclose").onclick=()=>$("gift").hidden=true;
+document.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{$("santa").hidden=$("gift").hidden=true;if(b.dataset.t==="fire")play();else stop();if(b.dataset.t==="xmas")setTimeout(santa,3000)}));
+setTimeout(santa,6000);
+function party(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;for(let i=0;i<24;i++){const c=el("span",["🎉","⭐","💚","✨"][i%4],"cf");c.style.left=Math.random()*95+"%";c.style.animationDelay=Math.random()*.6+"s";document.body.append(c);setTimeout(()=>c.remove(),3200)}}
+document.querySelector('[data-q="gym"][data-v="1"]').addEventListener("click",party);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const COL=["#ffc43d","#ff5a5a","#5ac8ff","#ff8bd0","#fff"];let lamp=0;
+function tree(){let o='<path d="M88 200h24v32H88Z" fill="#7a4a2e"/><path d="M100 30L150 95H122L168 150H135L185 205H15L65 150H32L78 95H50Z" fill="#1f7a4d"/><path d="M100 6l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z" fill="#ffc43d"/>';
+[[100,62],[82,86],[120,88],[68,130],[100,118],[134,136],[48,188],[86,166],[118,180],[154,190],[100,195]].forEach(([x,y],i)=>o+=`<circle cx="${x}" cy="${y}" r="7" fill="${COL[(i+lamp)%5]}"/>`);$("tree").innerHTML=o}
+tree();setInterval(()=>{lamp++;tree()},matchMedia("(prefers-reduced-motion:reduce)").matches?1e9:700);$("tree").onclick=()=>{lamp++;tree();party()};
+let taps=0,open=[],moves=0,found=0;const cells=Array.from({length:16},()=>{const b=el("button","❔");b.style.cssText="height:60px;font-size:28px;padding:0";b.onclick=()=>{if(open.length>1||b.textContent!=="❔")return;b.textContent=b.dataset.v;open.push(b);if(open.length<2)return;moves++;const[x,y]=open;if(x.dataset.v===y.dataset.v){open=[];found++;if(found===8)party()}else setTimeout(()=>{if(open[0]===x){x.textContent=y.textContent="❔";open=[]}},700);info()};$("grid").append(b);return b});
+function info(){$("score").textContent=found===8?"Hepsini buldun! 🏆 Hamle: "+moves:"Hamle: "+moves}
+function deal(){const d=[..."🥑🍓🥦🍋🥕🍇🍉🥝"];const all=[...d,...d].sort(()=>Math.random()-.5);open=[];moves=found=0;cells.forEach((c,i)=>{c.dataset.v=all[i];c.textContent="❔"});info()}
+$("date").onclick=()=>{if(++taps<5)return;taps=0;$("game").hidden=false;show(2);deal();$("game").scrollIntoView();party()};
+$("start").onclick=deal;$("quit").onclick=()=>$("game").hidden=true;
+const nav=document.createElement("nav");["🏠 Bugün","📅 Takvim","✨ Eğlence","👤 Hesabım"].forEach((t,i)=>{const b=el("button",t);b.onclick=()=>{show(i);scrollTo({top:0})};nav.append(b)});document.body.append(nav);
+function show(n){[...document.querySelector("main").children].forEach(e=>{if(e.id==="fs"||e.matches(".scene")||e.querySelector("#status"))return;const t=e.querySelector("#avatar")?3:e.querySelector("#cal,#week")?1:e.querySelector("#grid,#tree")?2:0;e.classList.toggle("off",t!==n)});[...nav.children].forEach((b,i)=>b.className=i===n?"on":"")}
+show(0);
+const SKIN=["#f6d3b3","#e0ac86","#b97a50","#7a4a2e","#9aa5b1","#f0a23c","#8fd16a","#8d6748"],HAIR=["#2b1b14","#8a5a2b","#e3b04b","#c0392b","#7b4fc9","#2f7fd0"],BG=["#ffd6e5","#cdeaff","#d8f3c9","#ffe9a8","#22252e","#e8682f"];
+const OPTS=[["type","Tür",["İnsan","Kedi","Köpek","Ayı","Aslan","Robot","Uzaylı"]],["skin","Renk",SKIN],["style","Saç",["Kısa","Uzun","Topuz","Kıvırcık","Mohawk","Kel"]],["hair","Saç rengi",HAIR],["eyes","Göz",["Normal","Mutlu","Kocaman","Göz kırpan"]],["mouth","Ağız",["Gülüş","Kahkaha","Ciddi","Dil"]],["beard","Sakal",["Yok","Bıyık","Sakal"]],["acc","Aksesuar",["Yok","Gözlük","Taç","Fiyonk","Güneş gözlüğü","Kep","Kulaklık"]],["bg","Fon",BG]];
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,P=(d,f,s="none")=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="3" stroke-linecap="round"/>`;
+function face(a){const n=k=>+a[k]||0,t=n("type"),s=SKIN[n("skin")],c=HAIR[n("hair")],st=n("style");let o="";
+if(t===0&&st===1)o+=P("M22 50Q20 100 30 92H70Q80 100 78 50Z",c);
+if(t===1)o+=P("M24 48L26 14L48 32ZM76 48L74 14L52 32Z",s);
+if(t===2)o+=P("M28 34Q6 36 14 70Q26 74 32 52ZM72 34Q94 36 86 70Q74 74 68 52Z",c);
+if(t===3)o+=C(28,32,12,s)+C(72,32,12,s);
+if(t===4)o+=C(50,55,39,c)+C(28,30,9,s)+C(72,30,9,s);
+if(t===5)o+=P("M50 30V14","none","#556")+C(50,13,5,"#e8457c");
+if(t===6)o+=P("M38 34L28 12M62 34L72 12","none",s)+C(28,12,6,s)+C(72,12,6,s);
+o+=t===5?`<rect x="23" y="29" width="54" height="52" rx="12" fill="${s}"/>`:C(50,55,27,s);
+if(t===0){if(st<3)o+=P("M24 50Q24 20 50 22Q76 20 76 50Q60 30 24 50Z",c);if(st===2)o+=C(50,18,11,c);if(st===3)o+=[30,40,50,60,70].map(x=>C(x,x===50?26:32,11,c)).join("");if(st===4)o+=P("M42 34L46 8L52 20L58 10L58 34Z",c)}
+if(t>0&&t<5)o+=C(50,66,11,"#fff8")+C(50,61,4,"#3a2222");
+const e=n("eyes");o+=e===1?P("M34 53q5-7 10 0M56 53q5-7 10 0","none","#222"):e===2?C(39,51,7,"#fff")+C(61,51,7,"#fff")+C(39,52,4,"#222")+C(61,52,4,"#222"):C(39,52,3.5,"#222")+(e===3?P("M56 52h10","none","#222"):C(61,52,3.5,"#222"));
+if(n("beard")===2)o+=P("M27 62Q30 92 50 92Q70 92 73 62Q62 76 50 68Q38 76 27 62Z",c);
+o+=[P("M41 70q9 8 18 0","none","#5a1e1e"),P("M39 69q11 18 22 0Z","#7a2e2e"),P("M42 73h16","none","#5a1e1e"),P("M41 70q9 8 18 0","none","#5a1e1e")+C(53,77,5,"#ec6f8a")][n("mouth")];
+if(n("beard")===1)o+=P("M37 70q7-8 13-2q6-6 13 2q-8 3-13-1q-5 4-13 1Z",c);
+o+=["",`<g fill="none" stroke="#222" stroke-width="2.5"><circle cx="39" cy="52" r="9"/><circle cx="61" cy="52" r="9"/><path d="M48 52h4"/></g>`,P("M32 30L36 10l14 11 14-11 4 20Z","#ffc43d"),P("M62 28l16-9v18ZM62 28l-12-10v18Z","#e8457c"),P("M28 46h19v7q-9 9-19 0ZM53 46h19v7q-10 9-19 0ZM46 48h8","#111","#111"),P("M25 40Q28 14 50 16Q72 14 75 40ZM70 38h22","#d63b3b","#d63b3b"),P("M22 56Q18 18 50 20Q82 18 78 56","none","#333")+C(22,58,8,"#333")+C(78,58,8,"#333")][n("acc")];
+return `<svg viewBox="0 0 100 100" style="display:block;width:100%;border-radius:50%;background:${BG[n("bg")]}">${o}</svg>`}
+function profile(){const me=data.settings.me||{};$("avatar").innerHTML=$("mini").innerHTML=face(me);$("who").textContent="Merhaba"+(me.name?", "+me.name:"")+"!";chips.forEach(f=>f());if(!$("name").value)$("name").value=me.name||""}
+const setMe=o=>save("settings",{...data.settings,me:{...data.settings.me,...o}});
+const chips=OPTS.map(([k,label,v])=>{const b=el("button","");b.onclick=()=>setMe({[k]:((+(data.settings.me||{})[k]||0)+1)%v.length});$("opts").append(b);return()=>{const i=+(data.settings.me||{})[k]||0;b.textContent=label+": "+(String(v[i])[0]==="#"?i+1:v[i])+" ↻"}});
+$("savename").onclick=()=>setMe({name:$("name").value.trim()});
+$("crave").onclick=()=>$("hmsg").textContent=pick(["Yeme lan o cipsi! 😤","Bas git mutfaktan! 🚪","Lan kapat şu buzdolabını! 🧊","Bas geri, o hamburger seni yönetemez! 🥊","Yeme lan, canın sıkılmış sadece! 😏","Yuh! Yine mi tatlı? Bas yürüyüşe! 🚶","Bırak o paketi, yavaşça geri çekil! 🚨","Yeme lan, reklama kandın! 📺","Gece gece ne burgeri lan? 🌙","Kanka o çikolata seni kullanıyor! 🍫","Dur lan! Önce bir bardak su. 💧","Kurye yoluna, sen yoluna! 🛵","Lan o kola seni çağırmıyor, uydurma! 🥤","Bas git, başka işle uğraş! 🎮"]);
+$("lvl").style.cursor="pointer";$("lvl").onclick=()=>{$("lvlist").hidden=false;$("lvlist").scrollTop=0};$("back").onclick=()=>$("lvlist").hidden=true;
+const FOODS=[["Tavuk göğsü (pişmiş)",31,0,3.6],["Tavuk but (pişmiş, derisiz)",26,0,11],["Dana kıyma (pişmiş)",26,0,15],["Somon (pişmiş)",22,0,12],["Ton balığı (suda, süzülmüş)",25,0,1],["Yumurta (1 adet yaklaşık 50 g)",13,1,11],["Beyaz peynir",15,2,21],["Yoğurt (tam yağlı)",3.5,4.7,3.3],["Süt (tam yağlı)",3.3,4.8,3.3],["Pirinç (haşlanmış, yağsız)",2.7,28,0.3],["Bulgur (haşlanmış, yağsız)",3.1,19,0.2],["Makarna (haşlanmış, sossuz)",5.8,31,0.9],["Ekmek (beyaz)",9,49,3.2],["Yulaf (kuru)",13,67,7],["Patates (haşlanmış)",1.9,20,0.1],["Muz",1.1,23,0.3],["Elma",0.3,14,0.2],["Badem",21,22,50],["Zeytinyağı",0,0,100],["Tavuk göğsü (çiğ)",23,0,1.2],["Harras süzme yoğurt",8,3.9,5.6],["Yarım yağlı süt",3.2,4.7,1.5],["Fellas çikolatalı whey protein",68,15,7.1]];
+const BASE=FOODS.length;let shown="";
+function myFoods(){const my=data.settings.foods||[],sig=JSON.stringify(my);if(sig===shown)return;shown=sig;FOODS.length=BASE;FOODS.push(...my.map(f=>[f.n,f.p,f.c,f.f]));$("food").length=1;FOODS.forEach((f,i)=>{const o=el("option",(i<BASE?"":"⭐ ")+f[0]);o.value=i;$("food").append(o)})}
+myFoods();shown="";
+$("fsave").onclick=()=>{const n=$("fn").value.trim(),f={n,p:num("fp"),c:num("fc"),f:num("ff")};if(!n||f.p+f.c+f.f===0||f.p+f.c+f.f>100){$("fmsg").textContent="Adını ve 100 gramdaki değerleri yaz (toplamı 100’ü geçemez).";return}save("settings",{...data.settings,foods:[...(data.settings.foods||[]),f]});["fn","fp","fc","ff"].forEach(i=>$(i).value="");$("fmsg").textContent="Listeye eklendi: "+n};
+$("fdel").onclick=()=>{const v=$("food").value,i=+v-BASE;if(v===""||i<0){$("fmsg").textContent="Önce yukarıdan ⭐ işaretli bir yiyecek seç.";return}save("settings",{...data.settings,foods:data.settings.foods.filter((_,k)=>k!==i)});$("fmsg").textContent="Silindi."};
+function fill(){const f=FOODS[$("food").value],g=num("gram");if($("food").value===""||!f||!g)return;["p","c","f"].forEach((id,i)=>$(id).value=String(Math.round(f[i+1]*g/10)/10));$("k").value="";$("p").dispatchEvent(new Event("input"))}
+$("food").onchange=fill;$("gram").oninput=fill;
+$("add").addEventListener("click",()=>{$("food").value="";$("gram").value=""});
+const controls=document.querySelectorAll("main button,main input");controls.forEach(e=>e.disabled=true);
+(async()=>{try{const db=window.claude&&await claude.use("db"),user=db&&await claude.use("user");
+ if(db&&user){col=db.collection("data/users/"+await user.id());const q=await col.get();q.docs.forEach(d=>data[d.id]=structuredClone(d.data()))}
+ else Object.assign(data,JSON.parse(localStorage.getItem("diyet")||"{}"))}
+ catch(e){if(col){$("msg").textContent="Kayıtların yüklenemedi";$("status").textContent="Sayfayı yenileyip tekrar dene.";return}}
+ ready=true;controls.forEach(e=>e.disabled=false);render()})();
+</script></body></html>
